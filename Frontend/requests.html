@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blood Requests</title>
+</head>
+<body>
+    <h2>Create Blood Request</h2>
+    Recipient ID: <input type="number" id="recipientId" required>
+    Blood Group: <input type="text" id="bloodGroup" required>
+    Units Required: <input type="number" id="unitsRequired" required>
+    <button id="createRequestBtn">Create Request</button>
+
+    <h2>Assign Donor to Request</h2>
+    Request ID: <input type="number" id="assignRequestId" required>
+    Donor ID: <input type="number" id="assignDonorId" required>
+    <button id="assignDonorBtn">Assign Donor</button>
+
+    <h2>Pending Blood Requests</h2>
+    <ul id="pendingList"></ul>
+
+    <script>
+        const apiUrl = 'http://localhost:8080';
+        const pendingList = document.getElementById('pendingList');
+
+        // Create blood request
+        document.getElementById('createRequestBtn').addEventListener('click', async () => {
+            const requestData = {
+                bloodGroup: document.getElementById('bloodGroup').value,
+                unitsRequired: parseInt(document.getElementById('unitsRequired').value)
+            };
+            const recipientId = parseInt(document.getElementById('recipientId').value);
+
+            const res = await fetch(`${apiUrl}/requests/create/${recipientId}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(requestData)
+            });
+
+            if (res.ok) {
+                alert('Blood request created!');
+                loadPendingRequests();
+            } else {
+                alert('Error creating request');
+            }
+        });
+
+        // Assign donor
+        document.getElementById('assignDonorBtn').addEventListener('click', async () => {
+            const requestId = parseInt(document.getElementById('assignRequestId').value);
+            const donorId = parseInt(document.getElementById('assignDonorId').value);
+
+            const res = await fetch(`${apiUrl}/requests/assign/${requestId}/${donorId}`, {
+                method: 'PUT'
+            });
+
+            if (res.ok) {
+                alert('Donor assigned successfully!');
+                loadPendingRequests();
+            } else {
+                alert('Error assigning donor');
+            }
+        });
+
+        // Load pending requests
+        async function loadPendingRequests() {
+            const res = await fetch(`${apiUrl}/requests/pending`);
+            const requests = await res.json();
+            pendingList.innerHTML = '';
+            requests.forEach(r => {
+                const li = document.createElement('li');
+                li.textContent = `Request ${r.id} | Recipient: ${r.recipient.name} | Blood: ${r.bloodGroup} | Units: ${r.unitsRequired} | Status: ${r.status}`;
+                pendingList.appendChild(li);
+            });
+        }
+
+        // Initial load
+        loadPendingRequests();
+    </script>
+</body>
+</html>
