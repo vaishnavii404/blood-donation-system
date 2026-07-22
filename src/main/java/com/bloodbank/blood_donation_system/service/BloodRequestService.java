@@ -28,6 +28,7 @@ public class BloodRequestService {
     }
 
     public BloodRequest createRequest(Long recipientId, BloodRequest request) {
+
         Recipient recipient = recipientRepository.findById(recipientId)
                 .orElseThrow(() -> new RuntimeException("Recipient not found"));
 
@@ -38,6 +39,7 @@ public class BloodRequestService {
     }
 
     public BloodRequest assignDonor(Long requestId, Long donorId) {
+
         BloodRequest request = bloodRequestRepository.findById(requestId)
                 .orElseThrow(() -> new RuntimeException("Request not found"));
 
@@ -50,8 +52,48 @@ public class BloodRequestService {
         return bloodRequestRepository.save(request);
     }
 
+    public List<BloodRequest> getAllRequests() {
+        return bloodRequestRepository.findAll();
+    }
+
+    public BloodRequest getRequestById(Long id) {
+
+        return bloodRequestRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Request not found with ID: " + id));
+    }
+
+    public BloodRequest updateRequest(Long id, BloodRequest updatedRequest) {
+
+        BloodRequest request = bloodRequestRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Request not found with ID: " + id));
+
+        request.setBloodGroup(updatedRequest.getBloodGroup());
+        request.setUnitsRequired(updatedRequest.getUnitsRequired());
+        request.setStatus(updatedRequest.getStatus());
+
+        if (updatedRequest.getRecipient() != null) {
+            request.setRecipient(updatedRequest.getRecipient());
+        }
+
+        if (updatedRequest.getDonor() != null) {
+            request.setDonor(updatedRequest.getDonor());
+        }
+
+        return bloodRequestRepository.save(request);
+    }
+
+    public void deleteRequest(Long id) {
+
+        BloodRequest request = bloodRequestRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Request not found with ID: " + id));
+
+        bloodRequestRepository.delete(request);
+    }
+
     public List<BloodRequest> getPendingRequests() {
         return bloodRequestRepository.findByStatus("PENDING");
     }
 }
-

@@ -18,7 +18,7 @@ public class BloodRequestController {
 
     @PostMapping("/create/{recipientId}")
     public BloodRequest createRequest(@PathVariable Long recipientId,
-                                      @RequestBody BloodRequest request) {
+                                    @RequestBody BloodRequest request) {
         return bloodRequestService.createRequest(recipientId, request);
     }
 
@@ -26,6 +26,27 @@ public class BloodRequestController {
     public BloodRequest assignDonor(@PathVariable Long requestId,
                                     @PathVariable Long donorId) {
         return bloodRequestService.assignDonor(requestId, donorId);
+    }
+
+    @GetMapping
+    public List<BloodRequest> getAllRequests() {
+        return bloodRequestService.getAllRequests();
+    }
+
+    @GetMapping("/{id}")
+    public BloodRequest getRequestById(@PathVariable Long id) {
+        return bloodRequestService.getRequestById(id);
+    }
+
+    @PutMapping("/{id}")
+    public BloodRequest updateRequest(@PathVariable Long id, @RequestBody BloodRequest request) {
+        return bloodRequestService.updateRequest(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deleteRequest(@PathVariable Long id) {
+        bloodRequestService.deleteRequest(id);
+        return "Blood request deleted successfully.";
     }
 
     @GetMapping("/pending")

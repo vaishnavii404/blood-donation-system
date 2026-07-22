@@ -26,9 +26,24 @@ public class DonorController {
         return donorService.getAllDonors();
     }
 
+    @GetMapping("/{id}")
+    public Donor getDonorById(@PathVariable Long id) {
+        return donorService.getDonorById(id);
+    }
+
+    @PutMapping("/{id}")
+    public Donor updateDonor(@PathVariable Long id, @RequestBody Donor donor) {
+        return donorService.updateDonor(id, donor);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deleteDonor(@PathVariable Long id) {
+        donorService.deleteDonor(id);
+        return "Donor deleted successfully.";
+    }
+
     @GetMapping("/blood-group/{bloodGroup}")
     public List<Donor> getDonorsByBloodGroup(@PathVariable String bloodGroup) {
         return donorService.getDonorsByBloodGroup(bloodGroup);
     }
 }
-

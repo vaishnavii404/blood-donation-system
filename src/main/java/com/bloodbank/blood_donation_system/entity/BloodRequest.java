@@ -13,7 +13,7 @@ public class BloodRequest {
     private int unitsRequired;
     private String status;
 
-    @ManyToOne
+    @OneToMany
     private Recipient recipient;
 
     @ManyToOne

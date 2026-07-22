@@ -25,4 +25,20 @@ public class RecipientController {
     public List<Recipient> getAllRecipients() {
         return recipientService.getAllRecipients();
     }
+
+    @GetMapping("/{id}")
+    public Recipient getRecipientById(@PathVariable Long id) {
+        return recipientService.getRecipientById(id);
+    }
+
+    @PutMapping("/{id}")
+    public Recipient updateRecipient(@PathVariable Long id, @RequestBody Recipient recipient) {
+        return recipientService.updateRecipient(id, recipient);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deleteRecipient(@PathVariable Long id) {
+        recipientService.deleteRecipient(id);
+        return "Recipient deleted successfully.";
+    }
 }
